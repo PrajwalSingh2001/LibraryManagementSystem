@@ -1,0 +1,99 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using LibraryManagementSystem.Data
+@inject ApplicationDbContext context
+@{
+    ViewData["Title"] = "Dashboard";
+    var bookCount = context.Books.Count(b => !b.IsDeleted);
+    var deptCount = context.Departments.Count(d => !d.IsDeleted);
+    var userCount = context.Users.Count(u => !u.IsDeleted);
+    var subCount = context.Subscriptions.Count(s => !s.IsDeleted);
+}
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="number">@bookCount</div>
+                    <div class="label">Total Books</div>
+                </div>
+                <div class="icon" style="background: #e3f2fd; color: #4a90d9;">
+                    <i class="bi bi-book"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="number">@deptCount</div>
+                    <div class="label">Departments</div>
+                </div>
+                <div class="icon" style="background: #f3e5f5; color: #9c27b0;">
+                    <i class="bi bi-folder"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="number">@userCount</div>
+                    <div class="label">Users</div>
+                </div>
+                <div class="icon" style="background: #e8f5e9; color: #4caf50;">
+                    <i class="bi bi-people"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="number">@subCount</div>
+                    <div class="label">Subscriptions</div>
+                </div>
+                <div class="icon" style="background: #fff3e0; color: #ff9800;">
+                    <i class="bi bi-credit-card"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-info-circle me-2"></i> About Library Management System
+            </div>
+            <div class="card-body">
+                <p>Welcome to Library Management System! This is a comprehensive solution for managing your library operations efficiently.</p>
+                <p>Use the sidebar menu to navigate through different modules:</p>
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-check-circle text-success me-2"></i> Manage Books & Departments</li>
+                    <li><i class="bi bi-check-circle text-success me-2"></i> Subscription Plans & Payments</li>
+                    <li><i class="bi bi-check-circle text-success me-2"></i> User & Role Management</li>
+                    <li><i class="bi bi-check-circle text-success me-2"></i> Menu & Permission Controls</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-gear me-2"></i> Quick Actions
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="/Books/Create" class="btn btn-primary"><i class="bi bi-plus-circle me-2"></i> Add New Book</a>
+                    <a href="/Departments/Create" class="btn btn-success"><i class="bi bi-folder-plus me-2"></i> Add Department</a>
+                    <a href="/Users/Create" class="btn btn-info text-white"><i class="bi bi-person-plus me-2"></i> Create User</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
